@@ -37,6 +37,22 @@ class Account extends Api  {
 
 	}
 
+	public static function lookup($field,$value)
+	{
+		self::setModule("accounts");
+		self::setAction("lookup");
+
+		self::addParameter("accounts","field",$field);
+		self::addParameter("accounts","value",$value);
+
+
+		$result = self::send();
+
+		return $result;
+
+
+	}
+
 
 }
 ?>
