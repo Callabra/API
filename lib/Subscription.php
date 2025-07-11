@@ -56,17 +56,15 @@ class Subscription extends Api  {
 
 	}
 
-	public static function update($id, $amount)
+	public static function update($id, $plans, $simulate = true)
 	{
 
 		self::setModule("subscriptions");
 		self::setAction("update");
 
 		self::addParameter("subscriptions", "id" , $id);
-		self::addParameter("subscriptions", "amount" , $amount);
-		#self::addParameter("subscriptions", "quantity" , $quantity);
-		#self::addParameter("subscriptions", "coupon" , $coupon);
-
+		self::addParameter("subscriptions", "simulate" , $simulate);
+		self::addParameter("subscriptions", "plans" , $plans);
 
 
 		$result = self::send();
@@ -89,6 +87,8 @@ class Subscription extends Api  {
 
 	}
 
+
+
 	public static function cancel($subscription)
 	{
 
@@ -109,6 +109,20 @@ class Subscription extends Api  {
 
 		self::setModule("subscriptions");
 		self::setAction("suspend");
+
+		self::addParameter("subscriptions", "id" , $subscription);
+
+		$result = self::send();
+
+		return $result;
+
+	}
+
+	public static function reactivate($subscription)
+	{
+
+		self::setModule("subscriptions");
+		self::setAction("reactivate");
 
 		self::addParameter("subscriptions", "id" , $subscription);
 
