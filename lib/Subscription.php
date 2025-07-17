@@ -146,6 +146,20 @@ class Subscription extends Api  {
 
 	}
 
+	public static function reminder($subscription)
+	{
+
+		self::setModule("subscriptions");
+		self::setAction("reminder");
+
+		self::addParameter("subscriptions", "id" , $subscription);
+
+		$result = self::send();
+
+		return $result;
+
+	}	
+
 } // end class Subscription
 
 ?>
