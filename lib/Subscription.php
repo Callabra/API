@@ -39,7 +39,7 @@ class Subscription extends Api  {
 	}
 
 
-	public static function create($account, $plans, $setup_fee = null, $trial_end = null)
+	public static function create($account, $plans, $setup_fee = null, $trial_end = null, $campaign = null)
 	{
 
 		self::setModule("subscriptions");
@@ -48,6 +48,7 @@ class Subscription extends Api  {
 		self::addParameter("subscriptions", "account" , $account);
 		self::addParameter("subscriptions", "plans" , $plans);
 		self::addParameter("subscriptions", "trial_end" , $trial_end);
+		self::addParameter("subscriptions", "campaign", $campaign);
 
 
 		$result = self::send();
