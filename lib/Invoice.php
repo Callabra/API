@@ -19,10 +19,10 @@ class Invoice extends Api {
 
 	}
 
-	public static function unpaid(string $id) {
+	public static function reminder(string $id) {
 
 		self::setModule("invoices");
-		self::setAction("unpaid");
+		self::setAction("reminder");
 
 		self::addParameter("invoices", "id" , $id);
 
