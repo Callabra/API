@@ -19,10 +19,10 @@ class Invoice extends Api {
 
 	}
 
-	public static function pastDue(string $id) {
+	public static function unpaid(string $id) {
 
 		self::setModule("invoices");
-		self::setAction("pastDue");
+		self::setAction("unpaid");
 
 		self::addParameter("invoices", "id" , $id);
 
